@@ -7,7 +7,7 @@
 1. Node.js 18+، JDK 17+ و Android SDK با Platform 36 و Build Tools 35 را نصب کنید.
 2. `npm ci` را اجرا کنید. فایل‌های تولیدشدهٔ Gradle در مخزن هستند؛ `npm run generate` فقط برای بازتولید پس از تغییر `source-assets` یا تنظیمات `scripts/generate.cjs` است.
 3. `./gradlew assembleDebug` برای بررسی محلی اجرا می‌شود. APK آزمایشی در `app/build/outputs/apk/debug/` قرار می‌گیرد.
-4. برای خروجی بازار، کلید امضای اختصاصی خود را در مکانی امن بسازید و متغیرهای `NARJIN_KEYSTORE_PATH` و `NARJIN_KEYSTORE_PASSWORD` و `NARJIN_KEY_ALIAS` را تنظیم کنید. سپس `./gradlew assembleRelease bundleRelease` را اجرا کنید. خروجی‌ها در `app/build/outputs/` هستند. فایل کلید و رمز را در گیت قرار ندهید و برای انتشارهای بعدی پشتیبان‌گیری کنید.
+4. کلید نسخهٔ اولیه در این محیط در `.private/release.keystore` و رمز آن در `.private/keystore-password.txt` ساخته شده و هر دو عمداً از Git حذف‌اند. پیش از پاک شدن محیط از هر دو فایل نسخهٔ پشتیبان امن بگیرید. برای خروجی بازار، متغیرهای `NARJIN_KEYSTORE_PATH` و `NARJIN_KEYSTORE_PASSWORD` و `NARJIN_KEY_ALIAS` را تنظیم کنید. سپس `./gradlew assembleRelease bundleRelease` را اجرا کنید. خروجی‌ها در `app/build/outputs/` هستند. فایل کلید و رمز را در گیت قرار ندهید و برای انتشارهای بعدی پشتیبان‌گیری کنید.
 5. قبل از هر انتشار، `versionCode` را در `twa-manifest.json` و `app/build.gradle` افزایش دهید. `applicationId` را پس از نخستین انتشار تغییر ندهید.
 
 ## اتصال دامنه
