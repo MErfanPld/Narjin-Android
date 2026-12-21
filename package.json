@@ -1,0 +1,20 @@
+{
+  "name": "narjin-android",
+  "version": "1.0.0",
+  "description": "Narjin Android Trusted Web Activity for Cafe Bazaar",
+  "main": "index.js",
+  "scripts": {
+    "test": "node scripts/verify.cjs",
+    "generate": "node scripts/generate.cjs",
+    "verify": "node scripts/verify.cjs",
+    "build:debug": "./gradlew assembleDebug",
+    "build:release": "./gradlew assembleRelease bundleRelease"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@bubblewrap/cli": "^1.28.1"
+  }
+}

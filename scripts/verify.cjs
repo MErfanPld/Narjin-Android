@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const assert = require('node:assert/strict');
+const root = require('node:path').resolve(__dirname, '..');
+const twa = JSON.parse(fs.readFileSync(`${root}/twa-manifest.json`, 'utf8'));
+const links = JSON.parse(fs.readFileSync(`${root}/deployment/assetlinks.json`, 'utf8'));
+assert.equal(twa.packageId, 'ir.narjin.panel');
+assert.equal(twa.host, 'panel.narjin.ir');
+assert.equal(twa.startUrl, '/');
+assert.equal(links[0].target.package_name, twa.packageId);
+assert.match(links[0].target.sha256_cert_fingerprints[0], /^([0-9A-F]{2}:){31}[0-9A-F]{2}$/);
+const gradle = fs.readFileSync(`${root}/app/build.gradle`, 'utf8');
+assert.match(gradle, /applicationId "ir\.narjin\.panel"/);
+assert.match(gradle, /targetSdkVersion 36/);
+console.log('TWA configuration and asset links match.');
