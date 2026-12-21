@@ -46,6 +46,7 @@ async function main() {
     await fs.writeFile(gradleFile, (await fs.readFile(gradleFile, 'utf8')).replaceAll('jcenter()', 'mavenCentral()'));
     require('./patch-gradle.cjs');
     require('./clean-generated.cjs');
+    require('./add-themed-icon.cjs');
   } finally {
     fetchUtils.fetch = originalFetch;
   }
